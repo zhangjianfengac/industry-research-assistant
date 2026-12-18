@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>行研助手 · 行业调研 AI 助手</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <header class="brand">
+      <div class="brand-mark">研</div>
+      <div class="brand-text">
+        <h1>行研助手</h1>
+        <p>行业调研 · 检索增强</p>
+      </div>
+    </header>
+
+    <section class="panel doc-panel">
+      <div class="panel-head">
+        <h2><span class="panel-index">01</span>知识库</h2>
+        <span id="docCount" class="count">0 篇</span>
+      </div>
+      <label class="upload-zone" id="uploadZone" for="fileInput">
+        <input type="file" id="fileInput" accept=".txt,.md,.docx,.pdf" hidden>
+        <span class="upload-icon">＋</span>
+        <span class="upload-copy">
+          <span class="upload-title">上传行业资料</span>
+          <span class="upload-hint">TXT · MD · DOCX · PDF</span>
+        </span>
+      </label>
+      <div id="uploadStatus" class="status-line" hidden></div>
+      <ul id="docList" class="doc-list"></ul>
+    </section>
+
+    <section class="panel session-panel">
+      <div class="panel-head">
+        <h2><span class="panel-index">02</span>历史会话</h2>
+        <span id="conversationCount" class="count">0 个</span>
+      </div>
+      <ul id="conversationList" class="conversation-list"></ul>
+    </section>
+
+    <footer class="sidebar-foot">
+      <button id="newThreadBtn" class="new-thread-btn" type="button"><span class="plus">＋</span>新建会话</button>
+      <div class="sidebar-meta">
+        <div class="user-badge" title="当前用户 ID">用户 <span class="user-id">demo_user</span></div>
+        <div class="service-status" id="serviceStatus">
+          <span class="status-item"><span class="dot" id="milvusDot"></span>Milvus</span>
+          <span class="status-item"><span class="dot" id="ollamaDot"></span><span id="modelName">Ollama</span></span>
+        </div>
+      </div>
+    </footer>
+  </aside>
+
+  <main class="chat">
+    <header class="chat-head">
+      <div class="chat-title">
+        <span class="chat-kicker">RESEARCH BRIEF</span>
+        <h2>行业调研问答</h2>
+      </div>
+      <div class="chat-head-right">
+        <span class="head-meta">检索增强生成 · 回答带引用来源</span>
+        <div class="thread-chip" id="threadChip">会话：--</div>
+      </div>
+    </header>
+
+    <section id="messages" class="messages">
+      <div class="welcome" id="welcome">
+        <div class="welcome-top">
+          <span class="welcome-badge">研</span>
+          <span class="welcome-rule"></span>
+          <span class="welcome-kicker">INDUSTRY RESEARCH ASSISTANT</span>
+        </div>
+        <h3>把资料变成<br>可追溯的行业判断</h3>
+        <p class="welcome-desc">上传行业文档后直接提问。助手会先检索本地知识库，资料不足时联网补充，并在回答中标注引用来源。</p>
+        <div class="welcome-tags">
+          <span>混合检索</span>
+          <span>联网补充</span>
+          <span>引用溯源</span>
+        </div>
+      </div>
+    </section>
+
+    <footer class="composer">
+      <div class="composer-box">
+        <textarea id="questionInput" rows="1" placeholder="输入行业问题，Enter 发送，Shift + Enter 换行"></textarea>
+        <button id="sendBtn" class="btn primary" type="button">发送</button>
+        <button id="stopBtn" class="btn danger" type="button" hidden>停止生成</button>
+      </div>
+    </footer>
+  </main>
+</div>
+<div id="toast" class="toast" hidden></div>
+<script src="/static/app.js"></script>
+</body>
+</html>
